@@ -27,11 +27,16 @@
       const topicParts = data.topic.split('/');
       const deviceId = topicParts[1];
       
+      // Ignorer les devices qui ne sont pas dans la liste des locations
+      if (!locations[deviceId]) {
+        return;
+      }
+      
       if (data.topic.includes('telemetry')) {
         const payload = JSON.parse(data.payload);
         const deviceData = {
           deviceId,
-          location: locations[deviceId] || deviceId,
+          location: locations[deviceId],
           temperature: payload.tempC,
           humidity: payload.humPct,
           battery: payload.batteryPct,
@@ -165,7 +170,7 @@
           </div>
           
           <div class="station-footer">
-            <small>{device.deviceId}</small>
+            <small>Mis à jour : {device.lastUpdate?.toLocaleTimeString('fr-FR')}</small>
           </div>
         </button>
       {:else}
