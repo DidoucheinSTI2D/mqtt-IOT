@@ -1,0 +1,23 @@
+{
+  "telemetry": {
+    "temperature": 22.5,
+    "humidity": 65.3,
+    "battery": 87.2,
+    "timestamp": 1704672000000
+  },
+  "events": {
+    "type": "reboot",
+    "reason": "watchdog",
+    "timestamp": 1704672000000
+  },
+  "cmd": {
+    "action": "reset",
+    "parameters": {}
+  },
+  "status": {
+    "state": "online",
+    "uptime": 3600,
+    "timestamp": 1704672000000
+  }
+}
+
